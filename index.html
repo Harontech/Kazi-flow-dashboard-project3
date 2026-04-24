@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="KaziFlow Dashboard is a polished product UI for tracking requests, approvals, capacity, and delivery across fast-moving teams."
+    />
+    <meta name="theme-color" content="#10203d" />
+    <title>KaziFlow Dashboard | Workflow Ops Control Room</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/kaziflow-mark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Skip to dashboard</a>
+
+    <div class="app-shell">
+      <aside class="app-sidebar" data-sidebar>
+        <div class="sidebar-header">
+          <a class="brand" href="#overview" aria-label="KaziFlow Dashboard home">
+            <img src="assets/icons/kaziflow-mark.svg" alt="KaziFlow logo" width="44" height="44" />
+            <span class="brand-copy">
+              <strong>KaziFlow</strong>
+              <span>Client ops dashboard</span>
+            </span>
+          </a>
+
+          <button
+            class="sidebar-close"
+            type="button"
+            aria-label="Close sidebar"
+            data-menu-close
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Dashboard sections">
+          <a class="is-active" href="#overview">
+            <strong>Overview</strong>
+            <span>Today at a glance</span>
+          </a>
+          <a href="#board">
+            <strong>Board</strong>
+            <span>Requests and approvals</span>
+          </a>
+          <a href="#work">
+            <strong>Active work</strong>
+            <span>Priority delivery queue</span>
+          </a>
+          <a href="#automations">
+            <strong>Automations</strong>
+            <span>Handoffs and follow-ups</span>
+          </a>
+          <a href="#clients">
+            <strong>Client health</strong>
+            <span>Load, risk, and timing</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-summary surface-dark">
+          <span class="kicker">Monday sprint</span>
+          <strong>14 active items</strong>
+          <p>3 approvals are waiting, 2 launches close today, and 1 client is trending at risk.</p>
+        </div>
+
+        <div class="sidebar-team">
+          <div class="avatar-stack" aria-label="Assigned team members">
+            <span>AN</span>
+            <span>JK</span>
+            <span>MW</span>
+          </div>
+          <p>Team load is healthy across design, content, and accounts this week.</p>
+        </div>
+      </aside>
+
+      <div class="app-main">
+        <header class="topbar">
+          <button class="menu-button" type="button" aria-label="Open sidebar" data-menu-toggle>
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+
+          <label class="search-field">
+            <span>Search</span>
+            <input type="search" name="workspace-search" placeholder="Search briefs, approvals, or clients" />
+          </label>
+
+          <div class="topbar-actions">
+            <button class="ghost-button" type="button">Export summary</button>
+            <button class="primary-button" type="button">Create workflow</button>
+          </div>
+        </header>
+
+        <main id="mainContent">
+          <section class="hero surface" id="overview">
+            <div class="hero-copy">
+              <p class="eyebrow">Monday control room</p>
+              <h1>See what is moving, waiting, and drifting before it hurts delivery.</h1>
+              <p class="hero-text">
+                KaziFlow Dashboard gives leads one calm place to track requests, approvals,
+                workload, and delivery risk across the week.
+              </p>
+
+              <div class="hero-meta">
+                <article>
+                  <strong>7 items due today</strong>
+                  <span>4 are ready to send, 2 need approval, 1 needs a file follow-up.</span>
+                </article>
+                <article>
+                  <strong>2 reviews closing fast</strong>
+                  <span>The product team and accounts team both need sign-off before 4 PM.</span>
+                </article>
+              </div>
+            </div>
+
+            <div class="hero-panel">
+              <div class="range-switch" aria-label="Dashboard range selector">
+                <button class="range-chip is-active" type="button" data-range-button="today">
+                  Today
+                </button>
+                <button class="range-chip" type="button" data-range-button="week">7 days</button>
+                <button class="range-chip" type="button" data-range-button="month">30 days</button>
+              </div>
+
+              <article class="brief-card">
+                <div class="brief-top">
+                  <span class="brief-pill">AI daily brief</span>
+                  <strong>Delivery looks healthy overall.</strong>
+                </div>
+                <p>
+                  Two approvals still need client sign-off, one sprint lane is slightly overloaded,
+                  and three briefs are missing final source files.
+                </p>
+                <ul class="brief-list">
+                  <li>Group follow-up notes for missing files</li>
+                  <li>Flag one design review that needs owner reassignment</li>
+                  <li>Surface at-risk work before the 2 PM stand-up</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+
+          <section class="metrics-grid">
+            <article class="metric-card accent-blue surface">
+              <span>On-time delivery</span>
+              <strong data-range-value data-today="94%" data-week="91%" data-month="89%">94%</strong>
+              <small data-range-note data-today="7 items due today are still on track." data-week="31 items stayed on time this week." data-month="On-time delivery improved across the last 30 days.">
+                7 items due today are still on track.
+              </small>
+            </article>
+
+            <article class="metric-card accent-teal surface">
+              <span>Approval turnaround</span>
+              <strong data-range-value data-today="2.6h" data-week="4.1h" data-month="5.2h">2.6h</strong>
+              <small data-range-note data-today="Internal review is moving faster than client review today." data-week="Approvals are trending cleaner than last week." data-month="Review cycles are down compared with the previous month.">
+                Internal review is moving faster than client review today.
+              </small>
+            </article>
+
+            <article class="metric-card accent-amber surface">
+              <span>Capacity headroom</span>
+              <strong data-range-value data-today="18%" data-week="14%" data-month="11%">18%</strong>
+              <small data-range-note data-today="Enough room remains for one urgent client request." data-week="Capacity is still workable but tighter this week." data-month="The month stayed full, with design carrying most of the load.">
+                Enough room remains for one urgent client request.
+              </small>
+            </article>
+
+            <article class="metric-card accent-slate surface">
+              <span>Blocked items</span>
+              <strong data-range-value data-today="3" data-week="6" data-month="11">3</strong>
+              <small data-range-note data-today="All blockers have clear owners and next steps." data-week="Two blockers are waiting on client response this week." data-month="Most blockers came from late source files and review delays.">
+                All blockers have clear owners and next steps.
+              </small>
+            </article>
+          </section>
+
+          <section class="dashboard-grid">
+            <div class="main-column">
+              <article class="surface chart-card">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow subtle">Delivery pulse</p>
+                    <h2>Throughput and blocker trend</h2>
+                  </div>
+                  <div class="chart-legend">
+                    <span><i class="legend-dot blue"></i>Throughput</span>
+                    <span><i class="legend-dot coral"></i>Blockers</span>
+                  </div>
+                </div>
+
+                <div class="chart-shell">
+                  <div class="y-scale" aria-hidden="true">
+                    <span>24</span>
+                    <span>18</span>
+                    <span>12</span>
+                    <span>6</span>
+                    <span>0</span>
+                  </div>
+
+                  <div class="chart-stage">
+                    <svg viewBox="0 0 680 260" class="trend-chart" aria-label="Throughput and blocker trend chart">
+                      <path
+                        d="M30 204C76 198 124 150 172 160C220 170 268 112 316 116C364 120 412 78 460 64C508 50 556 78 604 36C628 16 646 16 650 18"
+                      />
+                      <path
+                        class="trend-chart blockers"
+                        d="M30 196C76 178 124 190 172 168C220 146 268 160 316 142C364 124 412 140 460 118C508 96 556 102 604 88C628 76 646 84 650 82"
+                      />
+                      <g class="chart-points">
+                        <circle cx="172" cy="160" r="7"></circle>
+                        <circle cx="316" cy="116" r="7"></circle>
+                        <circle cx="460" cy="64" r="7"></circle>
+                        <circle cx="604" cy="36" r="7"></circle>
+                      </g>
+                    </svg>
+
+                    <div class="x-scale" aria-hidden="true">
+                      <span>Mon</span>
+                      <span>Tue</span>
+                      <span>Wed</span>
+                      <span>Thu</span>
+                      <span>Fri</span>
+                      <span>Sat</span>
+                      <span>Sun</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="surface board-card" id="board">
+                <div class="section-head board-head">
+                  <div>
+                    <p class="eyebrow subtle">Workflow board</p>
+                    <h2>Shift between delivery, approvals, and capacity views.</h2>
+                  </div>
+
+                  <div class="board-tabs" role="tablist" aria-label="Board views">
+                    <button
+                      class="board-tab is-active"
+                      type="button"
+                      role="tab"
+                      aria-selected="true"
+                      data-board-button="delivery"
+                    >
+                      Delivery
+                    </button>
+                    <button
+                      class="board-tab"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      data-board-button="approvals"
+                    >
+                      Approvals
+                    </button>
+                    <button
+                      class="board-tab"
+                      type="button"
+                      role="tab"
+                      aria-selected="false"
+                      data-board-button="capacity"
+                    >
+                      Capacity
+                    </button>
+                  </div>
+                </div>
+
+                <div class="board-panel is-active" data-board-panel="delivery">
+                  <div class="lane-grid">
+                    <article class="lane">
+                      <header>
+                        <h3>Incoming</h3>
+                        <span>5</span>
+                      </header>
+                      <div class="lane-card">
+                        <strong>Retail homepage refresh</strong>
+                        <p>Brief is complete, files are attached, and review is set for 11 AM.</p>
+                        <span>Ready to assign</span>
+                      </div>
+                      <div class="lane-card muted">
+                        <strong>Quarterly reporting deck</strong>
+                        <p>Still waiting on final chart exports from the analytics team.</p>
+                        <span>Needs files</span>
+                      </div>
+                    </article>
+
+                    <article class="lane">
+                      <header>
+                        <h3>In motion</h3>
+                        <span>4</span>
+                      </header>
+                      <div class="lane-card active">
+                        <strong>Campaign landing page</strong>
+                        <p>Build is in progress, and client comments are grouped by section.</p>
+                        <span>Due today</span>
+                      </div>
+                      <div class="lane-card">
+                        <strong>Weekly social pack</strong>
+                        <p>Design is complete, but caption edits are still under review.</p>
+                        <span>Reviewing</span>
+                      </div>
+                    </article>
+
+                    <article class="lane lane-wide">
+                      <header>
+                        <h3>Ready to deliver</h3>
+                        <span>3</span>
+                      </header>
+                      <div class="lane-split">
+                        <div class="lane-card success">
+                          <strong>Investor update deck</strong>
+                          <p>Signed off and scheduled for 4:30 PM delivery with recap notes attached.</p>
+                          <span>Approved</span>
+                        </div>
+                        <div class="lane-card success">
+                          <strong>New product one-pager</strong>
+                          <p>Final assets are packed, and the release note draft is already prepared.</p>
+                          <span>Queued</span>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="board-panel" data-board-panel="approvals" hidden>
+                  <div class="ticket-stack">
+                    <article class="ticket">
+                      <div class="ticket-head">
+                        <strong>Campaign landing page</strong>
+                        <span class="status-chip warning">Client review</span>
+                      </div>
+                      <p>Two new comments landed overnight and both are tied to the hero section.</p>
+                      <div class="ticket-meta">
+                        <span>Due 12:30 PM</span>
+                        <span>Owner: James</span>
+                      </div>
+                    </article>
+
+                    <article class="ticket">
+                      <div class="ticket-head">
+                        <strong>Executive recap email</strong>
+                        <span class="status-chip info">Internal sign-off</span>
+                      </div>
+                      <p>Copy edits are done, but one finance note still needs approval before send.</p>
+                      <div class="ticket-meta">
+                        <span>Due 2:00 PM</span>
+                        <span>Owner: Amina</span>
+                      </div>
+                    </article>
+
+                    <article class="ticket">
+                      <div class="ticket-head">
+                        <strong>PR launch assets</strong>
+                        <span class="status-chip success">Approved</span>
+                      </div>
+                      <p>All assets are signed off and the delivery note has been generated for accounts.</p>
+                      <div class="ticket-meta">
+                        <span>Ready now</span>
+                        <span>Owner: Mercy</span>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+
+                <div class="board-panel" data-board-panel="capacity" hidden>
+                  <div class="capacity-grid">
+                    <article class="capacity-card">
+                      <strong>Design</strong>
+                      <span>78% booked</span>
+                      <div class="capacity-bar"><i style="width: 78%"></i></div>
+                      <p>Healthy overall, but one urgent request would push review into tomorrow.</p>
+                    </article>
+
+                    <article class="capacity-card">
+                      <strong>Content</strong>
+                      <span>61% booked</span>
+                      <div class="capacity-bar"><i style="width: 61%"></i></div>
+                      <p>There is still room for one extra campaign write-up this week.</p>
+                    </article>
+
+                    <article class="capacity-card">
+                      <strong>Accounts</strong>
+                      <span>52% booked</span>
+                      <div class="capacity-bar"><i style="width: 52%"></i></div>
+                      <p>Client comms are under control and approvals are being turned around quickly.</p>
+                    </article>
+
+                    <article class="capacity-card">
+                      <strong>Development</strong>
+                      <span>71% booked</span>
+                      <div class="capacity-bar"><i style="width: 71%"></i></div>
+                      <p>The build queue is fine, but two release windows close on Thursday afternoon.</p>
+                    </article>
+                  </div>
+                </div>
+              </article>
+
+              <article class="surface work-card" id="work">
+                <div class="section-head">
+                  <div>
+                    <p class="eyebrow subtle">Active work</p>
+                    <h2>What needs attention right now.</h2>
+                  </div>
+                  <div class="work-filters">
+                    <button class="filter-chip is-active" type="button">Priority</button>
+                    <button class="filter-chip" type="button">Due today</button>
+                    <button class="filter-chip" type="button">Client risk</button>
+                  </div>
+                </div>
+
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Project</th>
+                        <th>Owner</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                        <th>Deadline</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <strong>Campaign landing page</strong>
+                          <span>Homepage, sections, and review checkpoints</span>
+                        </td>
+                        <td>James</td>
+                        <td><span class="status-chip info">In progress</span></td>
+                        <td><span class="priority-chip high">High</span></td>
+                        <td>Today, 4:00 PM</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Retail homepage refresh</strong>
+                          <span>Copy, layout, and launch promo blocks</span>
+                        </td>
+                        <td>Mercy</td>
+                        <td><span class="status-chip warning">Awaiting file</span></td>
+                        <td><span class="priority-chip medium">Medium</span></td>
+                        <td>Tue, 10:00 AM</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Executive recap email</strong>
+                          <span>Short-form leadership note and linked asset summary</span>
+                        </td>
+                        <td>Amina</td>
+                        <td><span class="status-chip success">Ready</span></td>
+                        <td><span class="priority-chip low">Low</span></td>
+                        <td>Today, 2:00 PM</td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <strong>Quarterly reporting deck</strong>
+                          <span>Financial summary, visuals, and client-facing notes</span>
+                        </td>
+                        <td>Kelvin</td>
+                        <td><span class="status-chip warning">Needs review</span></td>
+                        <td><span class="priority-chip high">High</span></td>
+                        <td>Wed, 9:30 AM</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+
+            <aside class="right-rail">
+              <article class="surface rail-card">
+                <div class="section-head compact">
+                  <div>
+                    <p class="eyebrow subtle">Approvals queue</p>
+                    <h2>Waiting now</h2>
+                  </div>
+                </div>
+
+                <div class="approval-list">
+                  <article class="approval-item">
+                    <div>
+                      <strong>Client homepage review</strong>
+                      <span>2 comments on hero layout</span>
+                    </div>
+                    <small>11:15 AM</small>
+                  </article>
+                  <article class="approval-item">
+                    <div>
+                      <strong>Deck data correction</strong>
+                      <span>Slides 12 and 13 need new figures</span>
+                    </div>
+                    <small>12:30 PM</small>
+                  </article>
+                  <article class="approval-item">
+                    <div>
+                      <strong>Launch note sign-off</strong>
+                      <span>Awaiting final approval from accounts</span>
+                    </div>
+                    <small>2:00 PM</small>
+                  </article>
+                </div>
+              </article>
+
+              <article class="surface rail-card" id="clients">
+                <div class="section-head compact">
+                  <div>
+                    <p class="eyebrow subtle">Client health</p>
+                    <h2>Where the pressure sits</h2>
+                  </div>
+                </div>
+
+                <div class="health-list">
+                  <div class="health-item">
+                    <div class="health-head">
+                      <strong>Mosaic Retail</strong>
+                      <span>Stable</span>
+                    </div>
+                    <div class="health-bar"><i style="width: 82%"></i></div>
+                    <p>Delivery is clean and approvals are coming back on time.</p>
+                  </div>
+
+                  <div class="health-item">
+                    <div class="health-head">
+                      <strong>Aster Finance</strong>
+                      <span>Watch</span>
+                    </div>
+                    <div class="health-bar warning"><i style="width: 58%"></i></div>
+                    <p>Late source files are slowing review, so deadlines need tighter follow-up.</p>
+                  </div>
+
+                  <div class="health-item">
+                    <div class="health-head">
+                      <strong>Nexa Products</strong>
+                      <span>Healthy</span>
+                    </div>
+                    <div class="health-bar success"><i style="width: 88%"></i></div>
+                    <p>The release track is smooth and the handoff process is staying predictable.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="surface rail-card brief-panel">
+                <div class="section-head compact">
+                  <div>
+                    <p class="eyebrow subtle">Next actions</p>
+                    <h2>Suggested by KaziFlow</h2>
+                  </div>
+                </div>
+
+                <ul class="action-list">
+                  <li>Send one grouped reminder for missing analytics charts.</li>
+                  <li>Move the investor deck recap into the final delivery queue.</li>
+                  <li>Reassign one design review before the 2 PM stand-up.</li>
+                </ul>
+              </article>
+            </aside>
+          </section>
+
+          <section class="automation-grid" id="automations">
+            <article class="surface automation-card">
+              <span class="automation-tag">Automation</span>
+              <h2>Auto-recap for approvals</h2>
+              <p>
+                When a review closes, KaziFlow drafts a clean summary with comments, decisions, and
+                next steps already grouped by section.
+              </p>
+            </article>
+
+            <article class="surface automation-card">
+              <span class="automation-tag">Automation</span>
+              <h2>Missing-file follow-up</h2>
+              <p>
+                When a task is blocked by missing source files, the system drafts a reminder and
+                sends it with the right project context.
+              </p>
+            </article>
+
+            <article class="surface automation-card">
+              <span class="automation-tag">Automation</span>
+              <h2>Delivery handoff bundle</h2>
+              <p>
+                Approved work is packaged with notes, file links, and delivery timing so the
+                account owner does not have to rebuild the update by hand.
+              </p>
+            </article>
+
+            <article class="surface activity-card">
+              <div class="section-head compact">
+                <div>
+                  <p class="eyebrow subtle">Recent activity</p>
+                  <h2>What changed in the last hour.</h2>
+                </div>
+              </div>
+
+              <div class="activity-list">
+                <article>
+                  <strong>11:04</strong>
+                  <p>Campaign landing page moved to client review.</p>
+                </article>
+                <article>
+                  <strong>10:42</strong>
+                  <p>Two missing files were requested from the analytics team.</p>
+                </article>
+                <article>
+                  <strong>10:16</strong>
+                  <p>Investor update deck was queued for afternoon delivery.</p>
+                </article>
+              </div>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
